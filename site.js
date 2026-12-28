@@ -95,7 +95,7 @@ box.addEventListener("touchend", (e) => {
 });
 
 // Area restoration viewers: each button shows one state of the area
-document.querySelectorAll(".area").forEach((area) => {
+document.querySelectorAll(".area:has(.states)").forEach((area) => {
   const imgs = [...area.querySelectorAll(".states img")];
   const buttons = [...area.querySelectorAll(".state-tabs button")];
   // the other states only download once someone points at or uses this card
@@ -192,3 +192,26 @@ form?.addEventListener("submit", async (e) => {
 
 // Current year in footer
 document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+// Clips marked data-inview load and play only while they are on (or near) the screen
+{
+  const clips = document.querySelectorAll("video[data-inview]");
+  if (clips.length) {
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) target.play().catch(() => {});
+        else target.pause();
+      });
+    }, { rootMargin: "200px 0px" });
+    clips.forEach((v) => watch.observe(v));
+    // their still frames load a little earlier, so the page doesn't fetch them all at once
+    const stills = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.poster = target.dataset.poster;
+        stills.unobserve(target);
+      });
+    }, { rootMargin: "900px 0px" });
+    document.querySelectorAll("video[data-poster]").forEach((v) => stills.observe(v));
+  }
+}

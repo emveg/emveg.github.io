@@ -325,6 +325,24 @@ main { padding: 0 var(--gutter) 80px; }
 .state-tabs button:hover { border-color: var(--accent); color: var(--fg); }
 .state-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 
+/* Framed maps: side by side at the same height, or one across the full width */
+.map-lead, .map-pair { display: grid; gap: 12px; }
+.map-lead { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.map-pair { grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr); }
+.map-full { margin: 12px 0; }
+.map-lead .area, .map-pair .area { display: flex; flex-direction: column; }
+.map-lead .gallery, .map-pair .gallery, .map-lead .states { flex: 1 0 auto; }
+.map-lead .compare img, .map-pair .compare img { height: 100%; }
+
+/* Game features: a name, a line of text and a row of phone screens */
+.feature-block + .feature-block { margin-top: 44px; }
+.feature-block h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 600; font-size: 22px; }
+.feature-block .section-note { margin: 0 0 14px; }
+/* an event's own board pieces: merge chains side by side, 13 pieces to a line */
+.pieces { display: flex; flex-wrap: wrap; row-gap: 10px; margin-top: 12px; padding: 14px; border-radius: var(--radius); background: var(--panel); }
+.chain { display: flex; flex: 0 0 calc(100% / 13 * var(--n)); }
+.chain img { flex: 1 1 0; min-width: 0; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 3px; }
+
 /* Single animation project page */
 .back { color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--accent); }
@@ -710,6 +728,10 @@ footer a { color: var(--muted); }
   .lb-figure img { max-height: calc(100vh - 200px); }
   .lb-prev { grid-column: 1; grid-row: 2; justify-self: end; margin-right: 12px; }
   .lb-next { grid-column: 2; grid-row: 2; justify-self: start; margin-left: 12px; }
+  .map-lead, .map-pair { grid-template-columns: 1fr; }
+  .gallery.rows.screens .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .pieces { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 10px; }
+  .chain { display: contents; }
   .gallery.assets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .gallery.assets figure { padding: 10px 10px 8px; }
   .gallery.levels { gap: 20px; }
